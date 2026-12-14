@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Конфигуратор беседок</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <header>
+    <div class="badge title-box">
+      <h1>Конфигуратор беседки</h1>
+      <p>Вращайте сцену или выберите мебель для сдвига и поворота</p>
+    </div>
+    <div class="badge total-box">
+      <span>Итоговая стоимость</span>
+      <strong id="total-price">115 000 ₽</strong>
+    </div>
+  </header>
+
+  <div class="move-bar">
+    <button type="button" class="move-btn" id="toggle-move">Настройка мебели: ВЫКЛ</button>
+    <span id="selected-part-label">Нажмите на лавочку или стол</span>
+    <div class="rotate-group" id="rotate-group">
+      <span>Поворот:</span>
+      <button type="button" class="rot-btn" data-deg="90">90°</button>
+      <button type="button" class="rot-btn" data-deg="180">180°</button>
+      <button type="button" class="rot-btn" data-deg="270">270°</button>
+      <button type="button" class="rot-btn" data-deg="360">360°</button>
+    </div>
+  </div>
+
+  <div id="canvas-container">
+    <div id="loader-overlay">Загрузка 3D-модели...</div>
+  </div>
+
+  <div class="bottom-bar">
+    <button type="button" class="btn-main" id="open-drawer">+ Добавить комплектацию</button>
+    <button type="button" class="btn-secondary" id="open-order">Оформить заказ</button>
+  </div>
+
+  <!-- Модальное окно выбора комплектации -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2>Выбор комплектации</h2>
+        <button type="button" class="close-btn" id="close-drawer" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="floors">Полы</button>
+        <button type="button" class="tab-btn" data-tab="benches">Лавочки</button>
+        <button type="button" class="tab-btn" data-tab="tables">Столы</button>
+      </div>
+
+      <div class="options-list" id="options-list"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно ввода данных и отправки заказа -->
+  <div class="drawer" id="order-drawer">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2>Оформление заявки</h2>
+        <button type="button" class="close-btn" id="close-order" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="order-summary" id="order-summary"></div>
+
+      <form id="order-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="client-firstname">Имя *</label>
+            <input type="text" id="client-firstname" required placeholder="Введите имя" />
+          </div>
+          <div class="form-group">
+            <label for="client-lastname">Фамилия *</label>
+            <input type="text" id="client-lastname" required placeholder="Введите фамилию" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="client-phone">Телефон *</label>
+            <input type="tel" id="client-phone" required placeholder="+7 (999) 123-45-67" />
+          </div>
+          <div class="form-group">
+            <label for="client-email">Почта *</label>
+            <input type="email" id="client-email" required placeholder="example@mail.ru" />
+          </div>
+        </div>
+        <button type="submit" class="btn-main btn-submit">Отправить заказ</button>
+      </form>
+
+      <div class="order-success" id="order-success"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
